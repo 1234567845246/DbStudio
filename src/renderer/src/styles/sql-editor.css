@@ -1,0 +1,35 @@
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-bottom: 1px solid rgba(130, 151, 177, 0.16);
+  background: rgba(250, 252, 255, 0.3);
+}
+
+.toolbar {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-pane :deep(.cm-content) {
+  min-height: 124px;
+  padding: 13px 15px;
+  line-height: 1.65;
+}
+
+.editor-pane :deep(.cm-line) {
+  padding: 0;
+}
+
+.editor-pane :deep(.cm-editor.cm-focused) {
+  outline: 1px solid var(--el-color-primary-light-5);
+}
+
+.editor-pane :deep(.el-tag) {
+  margin-left: auto;
+  border-color: rgba(90, 164, 125, 0.22);
+  background: rgba(232, 247, 237, 0.66);
+}

@@ -1,0 +1,30 @@
+.inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ddl-box {
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid rgba(130, 151, 177, 0.17);
+  border-radius: 11px;
+  background: rgba(237, 243, 250, 0.72);
+  color: #344860;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+:deep(.el-tabs__header) {
+  margin-bottom: 14px;
+}
+
+:deep(.el-table) {
+  overflow: hidden;
+  border-radius: 10px;
+}

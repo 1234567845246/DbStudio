@@ -1,0 +1,118 @@
+.schema-panel {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(130, 151, 177, 0.14);
+}
+
+.conn-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  color: var(--el-text-color-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.conn-title-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.conn-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conn-engine {
+  color: var(--el-text-color-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.conn-title-renameable {
+  cursor: text;
+}
+
+.conn-title-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.filter-box {
+  padding: 12px 12px 8px;
+}
+
+.tree-scroll {
+  min-height: 0;
+  flex: 1;
+  padding: 6px 8px 12px;
+}
+
+.table-row {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.table-row:hover {
+  border-color: rgba(130, 151, 177, 0.14);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.table-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.table-main > :deep(.el-icon) {
+  flex-shrink: 0;
+  color: #7187a2;
+}
+
+.table-name {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.table-row :deep(.el-tag) {
+  border: 0;
+  background: rgba(226, 235, 246, 0.78);
+  color: #6a7f98;
+}

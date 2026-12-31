@@ -1,0 +1,44 @@
+.mongo-schema-summary {
+  margin-bottom: 12px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.mongo-schema-type-list,
+.mongo-index-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mongo-index-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.mongo-index-key code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mongo-index-partial {
+  max-height: 100px;
+  margin: 6px 0 0;
+  overflow: auto;
+  color: var(--el-text-color-secondary);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:deep(.el-tabs__header) {
+  margin-bottom: 14px;
+}
+
+:deep(.el-table) {
+  overflow: hidden;
+  border-radius: 10px;
+}

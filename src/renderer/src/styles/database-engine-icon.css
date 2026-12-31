@@ -1,0 +1,61 @@
+.database-engine-icon {
+  display: inline-flex;
+  width: 1.25em;
+  height: 1.25em;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  vertical-align: middle;
+}
+
+.database-engine-icon svg {
+  display: block;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+
+.database-engine-icon--sqlite {
+  color: #3981d3;
+}
+
+.database-engine-icon--mongodb {
+  color: #248b56;
+}
+
+.database-engine-icon--mysql,
+.database-engine-icon--postgres {
+  color: #2874a9;
+}
+
+.database-engine-icon--sqlserver {
+  color: #8056b2;
+}
+
+.database-engine-icon--redis {
+  color: #c83d42;
+}
+
+html[data-theme='dark'] .database-engine-icon--sqlite {
+  color: #7ab2f2;
+}
+
+html[data-theme='dark'] .database-engine-icon--mongodb {
+  color: #64c891;
+}
+
+html[data-theme='dark'] .database-engine-icon--mysql,
+html[data-theme='dark'] .database-engine-icon--postgres {
+  color: #77b9e8;
+}
+
+html[data-theme='dark'] .database-engine-icon--sqlserver {
+  color: #bd9be8;
+}
+
+html[data-theme='dark'] .database-engine-icon--redis {
+  color: #ff8588;
+}

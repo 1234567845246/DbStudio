@@ -1,0 +1,144 @@
+.app-shell {
+  gap: 12px;
+  height: 100vh;
+  padding: 14px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.aside {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.57);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.conn-switcher {
+  display: flex;
+  gap: 8px;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(130, 151, 177, 0.15);
+}
+
+.conn-switcher :deep(.connection-browser-trigger) {
+  min-width: 0;
+  flex: 1;
+}
+
+.workspace {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.59);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.workspace-scroll {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: rgba(119, 145, 178, 0.42) rgba(227, 236, 247, 0.28);
+  scrollbar-width: thin;
+}
+
+.workspace-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.workspace-scroll::-webkit-scrollbar-track {
+  margin: 12px 0;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 999px;
+  background: rgba(225, 235, 247, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(119, 145, 178, 0.42);
+  background-clip: padding-box;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(87, 120, 164, 0.62);
+  background-clip: padding-box;
+}
+
+.workspace-scroll > :deep(*) {
+  flex-shrink: 0;
+}
+
+.workspace-scroll :deep(.result-pane) {
+  min-height: 320px;
+  flex: 1 0 320px;
+}
+
+.tabs-bar {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px 0;
+  border-bottom: 1px solid rgba(130, 151, 177, 0.16);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tabs-bar :deep(.el-tabs) {
+  min-width: 0;
+  flex: 1;
+}
+
+.tabs-bar :deep(.el-tabs__header) {
+  margin: 0;
+  border-bottom: none;
+}
+
+.tabs-bar :deep(.el-tabs__nav) {
+  border: 0;
+}
+
+.tabs-bar :deep(.el-tabs__item) {
+  height: 38px;
+  margin-right: 5px;
+  border: 1px solid transparent;
+  border-radius: 9px 9px 0 0;
+  background: transparent;
+}
+
+.tabs-bar :deep(.el-tabs__item.is-active) {
+  border-color: rgba(130, 151, 177, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.add-tab-btn {
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .aside {
+    flex-basis: 240px;
+  }
+}

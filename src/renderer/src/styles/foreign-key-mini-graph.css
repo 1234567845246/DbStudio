@@ -1,0 +1,108 @@
+.foreign-key-graph {
+  max-height: 420px;
+  margin-bottom: 14px;
+  overflow: auto;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 12px;
+  background: var(--el-fill-color-lighter);
+}
+
+.foreign-key-empty {
+  margin: 0;
+  padding: 28px 16px;
+  color: var(--el-text-color-secondary);
+  text-align: center;
+}
+
+.foreign-key-svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+}
+
+.graph-heading {
+  fill: var(--el-text-color-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.graph-edge {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.outgoing-edge {
+  stroke: var(--el-color-primary-light-3);
+}
+
+.incoming-edge {
+  stroke: var(--el-color-success-light-3);
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node rect,
+.current-node rect {
+  fill: var(--el-bg-color);
+  stroke: var(--el-border-color);
+}
+
+.graph-node:hover rect,
+.graph-node:focus rect {
+  stroke: var(--el-color-primary);
+  stroke-width: 2;
+}
+
+.incoming-node:hover rect,
+.incoming-node:focus rect {
+  stroke: var(--el-color-success);
+}
+
+.node-table {
+  fill: var(--el-text-color-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.node-columns {
+  fill: var(--el-text-color-secondary);
+  font-size: 10px;
+}
+
+.current-node rect {
+  fill: var(--el-color-primary-light-9);
+  stroke: var(--el-color-primary-light-3);
+}
+
+.current-node text {
+  fill: var(--el-color-primary-dark-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.join-chip {
+  cursor: pointer;
+}
+
+.join-chip rect {
+  fill: var(--el-bg-color);
+  stroke: var(--el-border-color);
+}
+
+.join-chip:hover rect,
+.join-chip:focus rect {
+  fill: var(--el-color-primary-light-9);
+  stroke: var(--el-color-primary);
+}
+
+.join-chip text {
+  fill: var(--el-color-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+marker path {
+  fill: var(--el-text-color-secondary);
+}

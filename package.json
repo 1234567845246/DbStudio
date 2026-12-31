@@ -1,0 +1,38 @@
+{
+  "name": "dbstudio",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b && vue-tsc -p tsconfig.web.json --noEmit",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "pack": "npm run build && electron-builder --dir"
+  },
+  "dependencies": {
+    "@imengyu/vue3-context-menu": "^1.5.7",
+    "mongodb": "^7.10.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@element-plus/icons-vue": "^2.3.2",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/tsconfig": "^0.9.1",
+    "codemirror": "^6.0.2",
+    "electron": "^45.8.2",
+    "electron-rebuild": "^3.2.9",
+    "element-plus": "^2.14.10",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "vue-i18n": "^11.7.3",
+    "vue-tsc": "^3.4.3"
+  }
+}

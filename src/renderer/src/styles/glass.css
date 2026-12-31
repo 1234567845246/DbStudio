@@ -1,0 +1,357 @@
+:root {
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #233247;
+  background: #eaf0f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --el-color-primary: #4a78d0;
+  --el-color-primary-light-3: #7d9de0;
+  --el-color-primary-light-5: #a4bae9;
+  --el-color-primary-light-7: #c9d7f2;
+  --el-color-primary-light-8: #dce5f7;
+  --el-color-primary-light-9: #eef2fb;
+  --el-color-primary-dark-2: #3a61ad;
+  --el-border-radius-base: 9px;
+  --el-border-radius-small: 7px;
+  --el-text-color-primary: #233247;
+  --el-text-color-regular: #52647a;
+  --el-text-color-secondary: #77869a;
+  --el-border-color: rgba(130, 151, 177, 0.24);
+  --el-border-color-light: rgba(130, 151, 177, 0.2);
+  --el-border-color-lighter: rgba(130, 151, 177, 0.15);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.72);
+  --el-fill-color-light: rgba(236, 242, 249, 0.72);
+  --el-bg-color: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.74);
+  --glass-shadow: 0 16px 42px rgba(48, 69, 99, 0.1), 0 2px 8px rgba(48, 69, 99, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 760px;
+  height: 100%;
+  min-height: 560px;
+  margin: 0;
+}
+
+html[dir="rtl"] .editor-pane textarea {
+  direction: ltr;
+  text-align: left;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(162, 199, 236, 0.62), transparent 38%),
+    radial-gradient(ellipse at 88% 90%, rgba(198, 190, 235, 0.5), transparent 36%),
+    linear-gradient(135deg, #edf3f9 0%, #e8eef6 48%, #eff0f8 100%);
+  color: var(--el-text-color-primary);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.el-button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.el-button:not(.is-disabled):hover {
+  transform: translateY(-1px);
+}
+
+.el-button--primary {
+  box-shadow: 0 5px 14px rgba(74, 120, 208, 0.2);
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: inset 0 0 0 1px rgba(130, 151, 177, 0.16) !important;
+  backdrop-filter: blur(12px);
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: inset 0 0 0 1px rgba(74, 120, 208, 0.7), 0 0 0 3px rgba(74, 120, 208, 0.1) !important;
+}
+
+.el-textarea__inner {
+  border: 1px solid rgba(130, 151, 177, 0.2);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 3px rgba(44, 64, 91, 0.04);
+  color: #24364e;
+}
+
+.el-overlay {
+  background-color: rgba(34, 49, 70, 0.22) !important;
+  backdrop-filter: blur(7px);
+}
+
+.el-dialog,
+.el-drawer {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(247, 250, 254, 0.91) !important;
+  box-shadow: 0 24px 70px rgba(28, 44, 67, 0.22) !important;
+  backdrop-filter: blur(24px);
+}
+
+.el-dialog {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.el-dialog__header,
+.el-drawer__header {
+  margin: 0;
+  padding: 20px 22px 14px;
+}
+
+.el-dialog__body {
+  padding: 12px 22px 8px;
+}
+
+.el-dialog__footer {
+  padding: 12px 22px 20px;
+}
+
+.el-drawer__body {
+  padding: 12px 20px 20px;
+}
+
+.el-table,
+.el-table-v2 {
+  --el-table-border-color: rgba(130, 151, 177, 0.16);
+  --el-table-header-bg-color: rgba(234, 241, 249, 0.78);
+  --el-table-tr-bg-color: rgba(255, 255, 255, 0.48);
+  --el-table-row-hover-bg-color: rgba(218, 231, 248, 0.55);
+  color: var(--el-text-color-primary);
+  background: transparent;
+}
+
+.el-table th.el-table__cell {
+  color: #586d86;
+  font-weight: 600;
+}
+
+.el-table-v2__header,
+.el-table-v2__row {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+.el-table-v2__header-cell {
+  color: #586d86;
+  font-weight: 600;
+}
+
+.el-table-v2__row:hover {
+  background: rgba(218, 231, 248, 0.65) !important;
+}
+
+.el-tabs__item {
+  color: var(--el-text-color-secondary);
+}
+
+.el-tabs__item.is-active {
+  color: var(--el-color-primary);
+}
+
+.el-empty__description p {
+  color: var(--el-text-color-secondary);
+}
+
+@media (max-width: 900px) {
+  html,
+  body,
+  #app {
+    min-width: 680px;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --el-color-primary: #82aaff;
+  --el-color-primary-light-3: #6d8bc1;
+  --el-color-primary-light-5: #536f9f;
+  --el-color-primary-light-7: #394e75;
+  --el-color-primary-light-8: #2e4162;
+  --el-color-primary-light-9: #263650;
+  --el-color-primary-dark-2: #a4c1ff;
+  --el-text-color-primary: #e2eaf5;
+  --el-text-color-regular: #bdc9d9;
+  --el-text-color-secondary: #94a4b9;
+  --el-text-color-placeholder: #73839a;
+  --el-border-color: rgba(149, 171, 201, 0.22);
+  --el-border-color-light: rgba(149, 171, 201, 0.17);
+  --el-border-color-lighter: rgba(149, 171, 201, 0.12);
+  --el-fill-color-blank: rgba(31, 43, 61, 0.76);
+  --el-fill-color-light: rgba(43, 58, 80, 0.72);
+  --el-bg-color: rgba(31, 43, 61, 0.9);
+  --glass-border: rgba(197, 216, 243, 0.15);
+  --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.14);
+  color: #e2eaf5;
+  background: #141d2a;
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(52, 86, 130, 0.42), transparent 38%),
+    radial-gradient(ellipse at 88% 90%, rgba(79, 65, 123, 0.32), transparent 36%),
+    linear-gradient(135deg, #172231 0%, #131c29 48%, #1d1b2b 100%);
+  color: var(--el-text-color-primary);
+}
+
+html[data-theme="dark"] .aside,
+html[data-theme="dark"] .workspace {
+  background: rgba(28, 40, 57, 0.72);
+}
+
+html[data-theme="dark"] .tabs-bar,
+html[data-theme="dark"] .editor-pane,
+html[data-theme="dark"] .conn-switcher {
+  background: rgba(34, 48, 68, 0.52);
+}
+
+html[data-theme="dark"] .el-dialog,
+html[data-theme="dark"] .el-drawer {
+  background: rgba(28, 40, 57, 0.94) !important;
+}
+
+html[data-theme="dark"] .el-input__wrapper,
+html[data-theme="dark"] .el-select__wrapper {
+  background: rgba(37, 52, 73, 0.78) !important;
+  box-shadow: inset 0 0 0 1px rgba(149, 171, 201, 0.16) !important;
+}
+
+html[data-theme="dark"] .el-textarea__inner {
+  border-color: rgba(149, 171, 201, 0.18);
+  background: rgba(31, 44, 63, 0.8);
+  color: #dce7f5;
+}
+
+html[data-theme="dark"] .el-table,
+html[data-theme="dark"] .el-table-v2__header,
+html[data-theme="dark"] .el-table-v2__row {
+  --el-table-tr-bg-color: rgba(31, 44, 63, 0.5);
+  --el-table-header-bg-color: rgba(43, 59, 81, 0.88);
+  --el-table-row-hover-bg-color: rgba(64, 86, 117, 0.58);
+  color: #dce7f5;
+  background: rgba(31, 44, 63, 0.56) !important;
+}
+
+html[data-theme="dark"] .el-table-v2__row:hover {
+  background: rgba(64, 86, 117, 0.62) !important;
+}
+
+html[data-theme="dark"] .el-table-v2__header-cell,
+html[data-theme="dark"] .el-table th.el-table__cell {
+  color: #b7c8df;
+}
+
+html[data-theme="dark"] .grid-wrap,
+html[data-theme="dark"] .ddl-box,
+html[data-theme="dark"] .detail-pre {
+  border-color: rgba(149, 171, 201, 0.17);
+  background: rgba(28, 40, 57, 0.58);
+  color: #cbd8e8;
+}
+
+html[data-theme="dark"] .sql-params-panel,
+html[data-theme="dark"] .params-guide > div,
+html[data-theme="dark"] .import-settings,
+html[data-theme="dark"] .mapping-empty,
+html[data-theme="dark"] .sample-section,
+html[data-theme="dark"] .settings-group {
+  border-color: rgba(149, 171, 201, 0.16);
+  background: rgba(36, 51, 72, 0.56);
+}
+
+html[data-theme="dark"] .dialog-intro,
+html[data-theme="dark"] .file-picker,
+html[data-theme="dark"] .sample-table td,
+html[data-theme="dark"] .params-content {
+  background: rgba(39, 55, 77, 0.62);
+}
+
+html[data-theme="dark"] .intro-title,
+html[data-theme="dark"] .section-heading h3,
+html[data-theme="dark"] .file-info strong,
+html[data-theme="dark"] .setting-copy strong,
+html[data-theme="dark"] .settings-group h3 {
+  color: #d5e0ee;
+}
+
+html[data-theme="dark"] .sample-table th,
+html[data-theme="dark"] .mapping-table .el-table__header-wrapper th {
+  background: rgba(48, 66, 91, 0.82);
+  color: #c1d0e3;
+}
+
+html[data-theme="dark"] .params-toggle,
+html[data-theme="dark"] .toggle-label,
+html[data-theme="dark"] .params-guide strong {
+  color: #c1d0e3;
+}
+
+html[data-theme="dark"] .params-guide span,
+html[data-theme="dark"] .params-guide small,
+html[data-theme="dark"] .params-guide > p {
+  color: #93a4ba;
+}
+
+html[data-theme="dark"] .params-guide code {
+  color: #a9c5e8;
+}
+
+html[data-theme="dark"] .workspace-scroll::-webkit-scrollbar-track {
+  border-color: rgba(190, 210, 239, 0.1);
+  background: rgba(24, 35, 51, 0.5);
+}
+
+html[data-theme="dark"] .workspace-scroll::-webkit-scrollbar-thumb {
+  background: rgba(150, 176, 210, 0.38);
+  background-clip: padding-box;
+}
+
+html[data-theme="dark"] .workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(170, 197, 232, 0.58);
+  background-clip: padding-box;
+}
+
+html[data-theme="dark"] .section-index,
+html[data-theme="dark"] .params-count,
+html[data-theme="dark"] .params-mode,
+html[data-theme="dark"] .mapping-actions .el-tag {
+  background: rgba(83, 109, 145, 0.36);
+  color: #c1d0e3;
+}
+
+html[data-theme="dark"] .file-picker.has-file {
+  border-color: rgba(100, 177, 130, 0.34);
+  background: rgba(41, 79, 58, 0.38);
+}
+
+html[data-theme="dark"] .mapping-table,
+html[data-theme="dark"] .import-progress,
+html[data-theme="dark"] .sample-table td,
+html[data-theme="dark"] .settings-intro {
+  background: rgba(31, 44, 63, 0.62);
+  color: #bdc9d9;
+}
+
+html[data-theme="dark"] .file-info span,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .intro-description,
+html[data-theme="dark"] .sample-heading span,
+html[data-theme="dark"] .params-intro {
+  color: #93a4ba;
+}

@@ -1,0 +1,144 @@
+.sql-params-panel {
+  overflow: hidden;
+  border: 1px solid rgba(130, 151, 177, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.params-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 31px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  color: #647991;
+  cursor: pointer;
+  text-align: left;
+}
+
+.toggle-label,
+.params-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.params-intro {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #8a98a9;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggle-label {
+  color: #52677f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.toggle-chevron {
+  width: 10px;
+  color: #8294a9;
+  font-size: 12px;
+}
+
+.params-count,
+.params-mode {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(229, 237, 247, 0.82);
+  color: #6b8099;
+  font-size: 10px;
+}
+
+.params-mode {
+  background: rgba(235, 241, 249, 0.58);
+}
+
+.params-content {
+  padding: 0 10px 9px;
+}
+
+.params-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.params-guide > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid rgba(130, 151, 177, 0.13);
+  border-radius: 8px;
+  background: rgba(239, 245, 252, 0.55);
+}
+
+.params-guide strong {
+  color: #536981;
+  font-size: 10px;
+}
+
+.params-guide span,
+.params-guide small,
+.params-guide > p {
+  color: #8392a4;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.params-guide code {
+  overflow: auto;
+  color: #4c6789;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.params-guide > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.params-content :deep(.el-textarea__inner) {
+  min-height: 104px !important;
+  padding: 9px 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.params-help,
+.params-message {
+  margin: 6px 1px 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.params-help {
+  color: #8492a3;
+}
+
+.params-message.is-error {
+  color: #c45656;
+}
+
+.params-message.is-warning {
+  color: #a97931;
+}
+
+@media (max-width: 720px) {
+  .params-guide {
+    grid-template-columns: 1fr;
+  }
+}
