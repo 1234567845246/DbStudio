@@ -31,6 +31,7 @@ export interface ConnectedSession extends DriverCapabilities {
   lastUsedAt?: number;
   connected: boolean;
   readOnly: boolean;
+  redisDatabase?: number;
   loadingTables: boolean;
   tables: Array<{ schema: string; name: string; type: 'table' | 'view' }>;
 }

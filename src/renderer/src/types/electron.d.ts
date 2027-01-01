@@ -21,6 +21,13 @@ import type {
   MongoFindResult,
   MongoInsertRequest,
   MongoUpdateRequest,
+  RedisDelKeyRequest,
+  RedisKeyDetail,
+  RedisKeyDetailRequest,
+  RedisScanRequest,
+  RedisScanResult,
+  RedisSetTtlRequest,
+  RedisSaveValueRequest,
 } from '../../../shared/driver';
 
 export interface DbApi {
@@ -52,6 +59,11 @@ export interface DbApi {
   mongoInsert(req: MongoInsertRequest): Promise<ApiResponse<{ idKey: string }>>;
   mongoUpdate(req: MongoUpdateRequest): Promise<ApiResponse<{ modified: boolean }>>;
   mongoDelete(req: MongoDeleteRequest): Promise<ApiResponse<{ deleted: boolean }>>;
+  redisScan(req: RedisScanRequest): Promise<ApiResponse<RedisScanResult>>;
+  redisKeyDetail(req: RedisKeyDetailRequest): Promise<ApiResponse<RedisKeyDetail>>;
+  redisSaveValue(req: RedisSaveValueRequest): Promise<ApiResponse<void>>;
+  redisDelKey(req: RedisDelKeyRequest): Promise<ApiResponse<{ deleted: boolean }>>;
+  redisSetTtl(req: RedisSetTtlRequest): Promise<ApiResponse<{ ttl: number }>>;
   cancel(queryId: string): Promise<ApiResponse<void>>;
   transfer: {
     pickExportPath(payload: {

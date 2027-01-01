@@ -14,6 +14,13 @@ import type {
   MongoDocumentItem,
   MongoFindRequest,
   MongoFindResult,
+  RedisDelKeyRequest,
+  RedisKeyDetail,
+  RedisKeyDetailRequest,
+  RedisScanRequest,
+  RedisScanResult,
+  RedisSetTtlRequest,
+  RedisSaveValueRequest,
 } from '../../shared/driver';
 
 export interface MutationTransaction {
@@ -47,4 +54,10 @@ export interface DbDriver {
     update: Record<string, unknown>,
   ): Promise<boolean>;
   deleteById?(connectionId: string, collection: string, idKey: string): Promise<boolean>;
+  scanRedisKeys?(req: RedisScanRequest, signal: AbortSignal): Promise<RedisScanResult>;
+  getRedisKey?(req: RedisKeyDetailRequest): Promise<RedisKeyDetail>;
+  saveRedisValue?(req: RedisSaveValueRequest): Promise<void>;
+  delRedisKey?(req: RedisDelKeyRequest): Promise<boolean>;
+  setRedisTtl?(req: RedisSetTtlRequest): Promise<number>;
+  cancelQuery?(queryId: string): void;
 }

@@ -23,6 +23,13 @@ import type {
   MongoFindResult,
   MongoInsertRequest,
   MongoUpdateRequest,
+  RedisDelKeyRequest,
+  RedisKeyDetail,
+  RedisKeyDetailRequest,
+  RedisScanRequest,
+  RedisScanResult,
+  RedisSetTtlRequest,
+  RedisSaveValueRequest,
 } from '../../shared/driver';
 import { getDatabaseEngineDescriptor } from '../../shared/driver';
 import { DB_CHANNELS } from '../../shared/ipc';
@@ -514,10 +521,115 @@ export function registerDbIpc(manager: ConnectionManager): DbIpcController {
   );
 
   ipcMain.handle(
+    DB_CHANNELS.redisScan,
+    async (_event, req: RedisScanRequest): Promise<ApiResponse<RedisScanResult>> => {
+      if (
+        !req ||
+        typeof req.connectionId !== 'string' ||
+        typeof req.queryId !== 'string' ||
+        !req.queryId ||
+        !Number.isInteger(req.dbIndex) ||
+        !Number.isInteger(req.cursor) ||
+        typeof req.match !== 'string'
+      ) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'Redis SCAN 参数无效' } };
+      }
+      if (controllers.has(req.queryId)) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'queryId 已在使用中' } };
+      }
+      const controller = new AbortController();
+      controllers.set(req.queryId, controller);
+      try {
+        const data = await manager.scanRedisKeys(req, controller.signal);
+        if (controller.signal.aborted) {
+          return { ok: false, error: { code: 'QUERY_CANCELLED', message: 'Redis SCAN 已取消' } };
+        }
+        return { ok: true, data };
+      } catch (error) {
+        if (controller.signal.aborted) {
+          return { ok: false, error: { code: 'QUERY_CANCELLED', message: 'Redis SCAN 已取消' } };
+        }
+        return toError('QUERY_FAILED', error);
+      } finally {
+        if (controllers.get(req.queryId) === controller) controllers.delete(req.queryId);
+      }
+    },
+  );
+
+  ipcMain.handle(
+    DB_CHANNELS.redisKeyDetail,
+    async (_event, req: RedisKeyDetailRequest): Promise<ApiResponse<RedisKeyDetail>> => {
+      if (!req || typeof req.connectionId !== 'string' || typeof req.key !== 'string' || !Number.isInteger(req.dbIndex)) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'Redis Key 详情参数无效' } };
+      }
+      try {
+        return { ok: true, data: await manager.getRedisKey(req) };
+      } catch (error) {
+        return toError('QUERY_FAILED', error);
+      }
+    },
+  );
+
+  ipcMain.handle(
+    DB_CHANNELS.redisSaveValue,
+    async (_event, req: RedisSaveValueRequest): Promise<ApiResponse<void>> => {
+      if (!req || typeof req.connectionId !== 'string' || typeof req.key !== 'string' || !Number.isInteger(req.dbIndex)) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'Redis 写入参数无效' } };
+      }
+      try {
+        if (manager.getSession(req.connectionId)?.profile.readOnly) {
+          return { ok: false, error: { code: 'READONLY_VIOLATION', message: '只读连接不允许写入' } };
+        }
+        await manager.saveRedisValue(req);
+        return { ok: true, data: undefined };
+      } catch (error) {
+        return toError('QUERY_FAILED', error);
+      }
+    },
+  );
+
+  ipcMain.handle(
+    DB_CHANNELS.redisDelKey,
+    async (_event, req: RedisDelKeyRequest): Promise<ApiResponse<{ deleted: boolean }>> => {
+      if (!req || typeof req.connectionId !== 'string' || typeof req.key !== 'string' || !Number.isInteger(req.dbIndex)) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'Redis 删除参数无效' } };
+      }
+      try {
+        if (manager.getSession(req.connectionId)?.profile.readOnly) {
+          return { ok: false, error: { code: 'READONLY_VIOLATION', message: '只读连接不允许删除' } };
+        }
+        const deleted = await manager.delRedisKey(req);
+        return { ok: true, data: { deleted } };
+      } catch (error) {
+        return toError('QUERY_FAILED', error);
+      }
+    },
+  );
+
+  ipcMain.handle(
+    DB_CHANNELS.redisSetTtl,
+    async (_event, req: RedisSetTtlRequest): Promise<ApiResponse<{ ttl: number }>> => {
+      if (!req || typeof req.connectionId !== 'string' || typeof req.key !== 'string' || !Number.isInteger(req.dbIndex)) {
+        return { ok: false, error: { code: 'INVALID_INPUT', message: 'Redis TTL 参数无效' } };
+      }
+      try {
+        if (manager.getSession(req.connectionId)?.profile.readOnly) {
+          return { ok: false, error: { code: 'READONLY_VIOLATION', message: '只读连接不允许修改 TTL' } };
+        }
+        const ttl = await manager.setRedisTtl(req);
+        return { ok: true, data: { ttl } };
+      } catch (error) {
+        return toError('QUERY_FAILED', error);
+      }
+    },
+  );
+
+  ipcMain.handle(
     DB_CHANNELS.cancel,
     async (_e, queryId: string): Promise<ApiResponse<void>> => {
       const controller = controllers.get(queryId);
       controller?.abort();
+      manager.cancelQuery(queryId);
       controllers.delete(queryId);
       return { ok: true, data: undefined };
     },
@@ -528,6 +640,7 @@ export function registerDbIpc(manager: ConnectionManager): DbIpcController {
       for (const controller of controllers.values()) {
         controller.abort();
       }
+      for (const queryId of controllers.keys()) manager.cancelQuery(queryId);
       controllers.clear();
     },
   };

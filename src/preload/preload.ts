@@ -24,6 +24,13 @@ import type {
   MongoFindResult,
   MongoInsertRequest,
   MongoUpdateRequest,
+  RedisDelKeyRequest,
+  RedisKeyDetail,
+  RedisKeyDetailRequest,
+  RedisScanRequest,
+  RedisScanResult,
+  RedisSetTtlRequest,
+  RedisSaveValueRequest,
 } from '../shared/driver';
 import { APP_SETTINGS_CHANNELS, DB_CHANNELS, EDIT_CHANNELS, TRANSFER_CHANNELS, WORKSPACE_CHANNELS } from '../shared/ipc';
 
@@ -87,6 +94,16 @@ const dbApi = {
     ipcRenderer.invoke(DB_CHANNELS.mongoUpdate, req),
   mongoDelete: (req: MongoDeleteRequest): Promise<ApiResponse<{ deleted: boolean }>> =>
     ipcRenderer.invoke(DB_CHANNELS.mongoDelete, req),
+  redisScan: (req: RedisScanRequest): Promise<ApiResponse<RedisScanResult>> =>
+    ipcRenderer.invoke(DB_CHANNELS.redisScan, req),
+  redisKeyDetail: (req: RedisKeyDetailRequest): Promise<ApiResponse<RedisKeyDetail>> =>
+    ipcRenderer.invoke(DB_CHANNELS.redisKeyDetail, req),
+  redisSaveValue: (req: RedisSaveValueRequest): Promise<ApiResponse<void>> =>
+    ipcRenderer.invoke(DB_CHANNELS.redisSaveValue, req),
+  redisDelKey: (req: RedisDelKeyRequest): Promise<ApiResponse<{ deleted: boolean }>> =>
+    ipcRenderer.invoke(DB_CHANNELS.redisDelKey, req),
+  redisSetTtl: (req: RedisSetTtlRequest): Promise<ApiResponse<{ ttl: number }>> =>
+    ipcRenderer.invoke(DB_CHANNELS.redisSetTtl, req),
 
   cancel: (queryId: string): Promise<ApiResponse<void>> =>
     ipcRenderer.invoke(DB_CHANNELS.cancel, queryId),

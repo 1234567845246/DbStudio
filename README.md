@@ -1,6 +1,6 @@
 # DB Studio
 
-DB Studio 是一个使用 Electron 构建的桌面数据库客户端。当前可连接 SQLite 与 MongoDB，并以驱动能力和数据库查询模型为基础，为后续扩展不同数据库提供统一的连接、IPC 和工作台架构。
+DB Studio 是一个使用 Electron 构建的桌面数据库客户端。当前可连接 SQLite、MongoDB 与 Redis，并以驱动能力和数据库查询模型为基础，为不同数据库提供统一的连接、IPC 和独立工作台。
 
 ## 技术栈
 
@@ -12,6 +12,7 @@ DB Studio 是一个使用 Electron 构建的桌面数据库客户端。当前可
 | SQL 编辑器 | CodeMirror 6 |
 | 构建与开发 | Vite、esbuild、`@vitejs/plugin-vue` |
 | MongoDB 驱动 | MongoDB 官方 Node.js Driver |
+| Redis 驱动 | Redis 官方 Node.js 客户端（`redis`） |
 | SQLite 驱动 | Node.js 内置 `node:sqlite` |
 | 国际化 | Vue I18n |
 | 右键菜单 | `@imengyu/vue3-context-menu` |
@@ -33,6 +34,10 @@ Electron 主进程与 Preload 由 Vite 配置中的开发插件通过 esbuild �
   - 卡片与原始 JSON 文档视图。
   - 文档新增、更新和删除。
   - 集合索引信息与文档字段类型采样。
+- **Redis**
+  - 按 db0–db15 切换数据库，以 `SCAN` / `MATCH` 游标浏览 Key，并批量读取类型与 TTL。
+  - 按 string、hash、list、set、zset 类型查看和编辑值；支持 TTL 与 Key 删除。
+  - SCAN 可取消；只读连接由主进程拦截所有写入操作。
 
 ### 连接和会话
 
@@ -58,7 +63,7 @@ Electron 主进程与 Preload 由 Vite 配置中的开发插件通过 esbuild �
 | MySQL | 架构与能力描述已预留，尚未实现驱动 |
 | PostgreSQL | 架构与能力描述已预留，尚未实现驱动 |
 | SQL Server | 架构与能力描述已预留，尚未实现驱动 |
-| Redis | 架构与 Key/Value 能力描述已预留，尚未实现驱动或工作台 |
+| Redis | 可连接，驱动和 Key/Value 工作台已实现 |
 
 尚未实现驱动的数据库目前不能建立连接；连接配置界面不会将占位能力当作已支持功能。
 
@@ -86,7 +91,7 @@ npm run dev
 src/
 ├── main/                         # Electron 主进程
 │   ├── db/                       # 数据库驱动接口、连接管理器和具体驱动
-│   │   └── drivers/              # SQLite、MongoDB 驱动与 BSON 序列化
+│   │   └── drivers/              # SQLite、MongoDB、Redis 驱动与 BSON 序列化
 │   ├── ipc/                      # 数据库、编辑、导入导出、设置和工作区 IPC 处理器
 │   ├── security/                 # 连接配置存储及 safeStorage 密码加解密
 │   ├── settings/                 # 应用设置存储

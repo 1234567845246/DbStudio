@@ -12,6 +12,13 @@ import type {
   MongoCollectionSchemaRequest,
   MongoFindRequest,
   MongoFindResult,
+  RedisDelKeyRequest,
+  RedisKeyDetail,
+  RedisKeyDetailRequest,
+  RedisScanRequest,
+  RedisScanResult,
+  RedisSetTtlRequest,
+  RedisSaveValueRequest,
 } from '../../shared/driver';
 import {
   getProfileWithRotatedSecret,
@@ -222,6 +229,43 @@ export class ConnectionManager {
     if (!driver.deleteById) throw new Error('当前连接不支持 MongoDB 文档删除');
     if (this.getSession(connectionId)?.profile.readOnly) throw new Error('只读连接不允许写入');
     return driver.deleteById(connectionId, collection, idKey);
+  }
+
+  async scanRedisKeys(req: RedisScanRequest, signal: AbortSignal): Promise<RedisScanResult> {
+    const driver = this.getActiveDriver(req.connectionId);
+    if (!driver.scanRedisKeys) throw new Error('当前连接不支持 Redis Key 浏览');
+    return driver.scanRedisKeys(req, signal);
+  }
+
+  async getRedisKey(req: RedisKeyDetailRequest): Promise<RedisKeyDetail> {
+    const driver = this.getActiveDriver(req.connectionId);
+    if (!driver.getRedisKey) throw new Error('当前连接不支持 Redis Key 详情');
+    return driver.getRedisKey(req);
+  }
+
+  async saveRedisValue(req: RedisSaveValueRequest): Promise<void> {
+    const driver = this.getActiveDriver(req.connectionId);
+    if (!driver.saveRedisValue) throw new Error('当前连接不支持 Redis Key 写入');
+    if (this.getSession(req.connectionId)?.profile.readOnly) throw new Error('只读连接不允许写入');
+    await driver.saveRedisValue(req);
+  }
+
+  async delRedisKey(req: RedisDelKeyRequest): Promise<boolean> {
+    const driver = this.getActiveDriver(req.connectionId);
+    if (!driver.delRedisKey) throw new Error('当前连接不支持 Redis Key 删除');
+    if (this.getSession(req.connectionId)?.profile.readOnly) throw new Error('只读连接不允许写入');
+    return driver.delRedisKey(req);
+  }
+
+  async setRedisTtl(req: RedisSetTtlRequest): Promise<number> {
+    const driver = this.getActiveDriver(req.connectionId);
+    if (!driver.setRedisTtl) throw new Error('当前连接不支持 Redis TTL 修改');
+    if (this.getSession(req.connectionId)?.profile.readOnly) throw new Error('只读连接不允许写入');
+    return driver.setRedisTtl(req);
+  }
+
+  cancelQuery(queryId: string): void {
+    for (const driver of this.drivers.values()) driver.cancelQuery?.(queryId);
   }
 
   async disposeAll(): Promise<void> {

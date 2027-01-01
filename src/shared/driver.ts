@@ -7,8 +7,10 @@ export type DatabaseEngine =
   | 'redis';
 export type DatabaseFamily = 'relational' | 'document' | 'key-value';
 export type DatabaseQueryModel = 'sql' | 'document' | 'key-value';
+export type DatabaseDriverKind = 'sql' | 'document' | 'kv';
 
 export interface DriverCapabilities {
+  kind: DatabaseDriverKind;
   family: DatabaseFamily;
   queryModel: DatabaseQueryModel;
   supportsTransactions: boolean;
@@ -26,6 +28,7 @@ export interface DatabaseEngineDescriptor extends DriverCapabilities {}
 
 const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescriptor> = {
   sqlite: {
+    kind: 'sql',
     family: 'relational',
     queryModel: 'sql',
     supportsTransactions: true,
@@ -39,6 +42,7 @@ const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescript
     supportsInlineGridEdit: true,
   },
   mongodb: {
+    kind: 'document',
     family: 'document',
     queryModel: 'document',
     supportsTransactions: false,
@@ -52,6 +56,7 @@ const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescript
     supportsInlineGridEdit: false,
   },
   mysql: {
+    kind: 'sql',
     family: 'relational',
     queryModel: 'sql',
     supportsTransactions: true,
@@ -65,6 +70,7 @@ const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescript
     supportsInlineGridEdit: false,
   },
   postgres: {
+    kind: 'sql',
     family: 'relational',
     queryModel: 'sql',
     supportsTransactions: true,
@@ -78,6 +84,7 @@ const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescript
     supportsInlineGridEdit: false,
   },
   sqlserver: {
+    kind: 'sql',
     family: 'relational',
     queryModel: 'sql',
     supportsTransactions: true,
@@ -91,6 +98,7 @@ const DATABASE_ENGINE_DESCRIPTORS: Record<DatabaseEngine, DatabaseEngineDescript
     supportsInlineGridEdit: false,
   },
   redis: {
+    kind: 'kv',
     family: 'key-value',
     queryModel: 'key-value',
     supportsTransactions: false,
@@ -198,3 +206,70 @@ export interface MongoDeleteRequest {
   collection: string;
   idKey: string;
 }
+
+export type RedisValueType = 'string' | 'hash' | 'list' | 'set' | 'zset' | 'stream' | 'none';
+
+export type RedisKeyValue =
+  | { kind: 'string'; text: string; bytes: number }
+  | { kind: 'hash'; entries: Record<string, string> }
+  | { kind: 'list'; items: string[]; total: number }
+  | { kind: 'set'; members: string[]; total: number }
+  | { kind: 'zset'; items: Array<{ member: string; score: number }>; total: number }
+  | { kind: 'raw'; note: string };
+
+export interface RedisKeyDetail {
+  key: string;
+  type: RedisValueType;
+  ttl: number;
+  value: RedisKeyValue;
+}
+
+export interface RedisScanRequest {
+  connectionId: string;
+  queryId: string;
+  dbIndex: number;
+  cursor: number;
+  match: string;
+  count?: number;
+}
+
+export interface RedisKeySummary {
+  key: string;
+  type: RedisValueType;
+  ttl: number;
+}
+
+export interface RedisScanResult {
+  cursor: number;
+  keys: RedisKeySummary[];
+}
+
+export interface RedisKeyDetailRequest {
+  connectionId: string;
+  dbIndex: number;
+  key: string;
+}
+
+interface RedisKeyRequestBase {
+  connectionId: string;
+  dbIndex: number;
+  key: string;
+}
+
+export type RedisSaveValueRequest = RedisKeyRequestBase & {
+  ttl?: number;
+  createOnly?: boolean;
+} & (
+  | { kind: 'string'; value: string }
+  | { kind: 'hash'; entries: Record<string, string> }
+  | { kind: 'list'; items: string[] }
+  | { kind: 'set'; members: string[] }
+  | { kind: 'zset'; items: Array<{ member: string; score: number }> }
+);
+
+export type RedisDelKeyRequest = RedisKeyRequestBase;
+
+export type RedisSetTtlRequest = RedisKeyRequestBase & (
+  | { mode: 'expire'; seconds: number }
+  | { mode: 'persist' }
+);

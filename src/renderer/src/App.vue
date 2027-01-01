@@ -31,6 +31,7 @@ import CsvImportDialog from './components/CsvImportDialog.vue';
 import SettingsDialog from './components/SettingsDialog.vue';
 import MongoDocumentViewer from './components/MongoDocumentViewer.vue';
 import MongoCollectionInspectorDrawer from './components/MongoCollectionInspectorDrawer.vue';
+import RedisKeyValueWorkbench from './components/RedisKeyValueWorkbench.vue';
 import ConnectionBrowser from './components/ConnectionBrowser.vue';
 import { useQuery } from './composables/useQuery';
 import { makeEditRowKey, useResultEditor } from './composables/useResultEditor';
@@ -240,6 +241,7 @@ function hydrateSavedProfiles(profiles: ConnectionSummary[]) {
       ...(p.lastUsedAt !== undefined ? { lastUsedAt: p.lastUsedAt } : {}),
       ...getDatabaseEngineDescriptor(p.dialect),
       readOnly: p.readOnly ?? false,
+      redisDatabase: p.dialect === 'redis' ? p.config.database : 0,
       connected: false,
       loadingTables: false,
       tables: [],
@@ -351,6 +353,7 @@ const sessions = ref<Record<string, ConnectedSession>>({
     tags: [],
     ...getDatabaseEngineDescriptor('sqlite'),
     readOnly: false,
+    redisDatabase: 0,
     connected: false,
     loadingTables: false,
     tables: [],
@@ -606,6 +609,7 @@ async function applyConnection(profile: ConnectionProfile) {
       lastUsedAt: Date.now(),
       ...getDatabaseEngineDescriptor(profile.dialect),
       readOnly: profile.readOnly ?? false,
+      redisDatabase: profile.dialect === 'redis' ? profile.config.database : 0,
       connected: true,
       loadingTables: false,
       tables: sessions.value[profile.id]?.tables ?? [],
@@ -1617,6 +1621,13 @@ onBeforeUnmount(() => {
           @insert="handleMongoInsert"
           @update="(idKey, updateJson) => handleMongoUpdate({ idKey, updateJson })"
           @delete="handleMongoDelete"
+        />
+        <RedisKeyValueWorkbench
+          :key="activeTab.id"
+          v-else-if="activeTabSession?.queryModel === 'key-value'"
+          :connection-id="activeTab.connectionId"
+          :default-db-index="activeTabSession.redisDatabase ?? 0"
+          :read-only="Boolean(activeTabSession.readOnly)"
         />
         <el-empty v-else :description="t('当前数据库的工作台尚未实现')" />
       </div>

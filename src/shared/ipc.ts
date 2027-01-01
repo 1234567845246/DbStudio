@@ -19,6 +19,11 @@ export const DB_CHANNELS = {
   mongoInsert: 'db:mongo:insert',
   mongoUpdate: 'db:mongo:update',
   mongoDelete: 'db:mongo:delete',
+  redisScan: 'db:redis:scan',
+  redisKeyDetail: 'db:redis:key-detail',
+  redisSaveValue: 'db:redis:save-value',
+  redisDelKey: 'db:redis:del-key',
+  redisSetTtl: 'db:redis:set-ttl',
   cancel: 'db:cancel',
 } as const;
 

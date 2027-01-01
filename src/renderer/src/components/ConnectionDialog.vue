@@ -10,14 +10,14 @@ import DatabaseEngineIcon from './DatabaseEngineIcon.vue';
 
 const { t } = useLocale();
 
-type ConnectionDialogDialect = 'sqlite' | 'mongodb';
+type ConnectionDialogDialect = 'sqlite' | 'mongodb' | 'redis';
 
 const engineOptions: Array<{ value: DatabaseEngine; enabled: boolean }> = [
   { value: 'sqlite', enabled: true },
   { value: 'mongodb', enabled: true },
   { value: 'mysql', enabled: false },
   { value: 'sqlserver', enabled: false },
-  { value: 'redis', enabled: false },
+  { value: 'redis', enabled: true },
 ];
 
 interface ConnectionDraft {
@@ -27,6 +27,10 @@ interface ConnectionDraft {
   databasePath: string;
   mongoUri: string;
   mongoDatabase: string;
+  redisHost: string;
+  redisPort: number;
+  redisDatabase: number;
+  redisTls: boolean;
   username: string;
   password: string;
   readOnly: boolean;
@@ -53,11 +57,16 @@ const form = reactive<ConnectionDraft>({
   databasePath: './dev.sqlite',
   mongoUri: 'mongodb://127.0.0.1:27017',
   mongoDatabase: 'test',
+  redisHost: '127.0.0.1',
+  redisPort: 6379,
+  redisDatabase: 0,
+  redisTls: false,
   username: '',
   password: '',
   readOnly: false,
 });
 const isMongo = computed(() => form.dialect === 'mongodb');
+const isRedis = computed(() => form.dialect === 'redis');
 const selectedEngineName = computed(() => getDatabaseEngineName(form.dialect));
 
 function toConnectionProfile(): ConnectionProfile {
@@ -67,6 +76,23 @@ function toConnectionProfile(): ConnectionProfile {
       name: form.name.trim(),
       dialect: 'mongodb',
       config: { uri: form.mongoUri.trim(), database: form.mongoDatabase.trim() },
+      ...(form.username ? { username: form.username } : {}),
+      ...(form.password ? { password: form.password } : {}),
+      readOnly: form.readOnly,
+      persist: true,
+    };
+  }
+  if (form.dialect === 'redis') {
+    return {
+      id: form.id,
+      name: form.name.trim(),
+      dialect: 'redis',
+      config: {
+        host: form.redisHost.trim(),
+        port: form.redisPort,
+        database: form.redisDatabase,
+        tls: form.redisTls,
+      },
       ...(form.username ? { username: form.username } : {}),
       ...(form.password ? { password: form.password } : {}),
       readOnly: form.readOnly,
@@ -97,6 +123,21 @@ function setDraft(profile: ConnectionProfile): void {
     });
     return;
   }
+  if (profile.dialect === 'redis') {
+    Object.assign(form, {
+      id: profile.id,
+      name: profile.name,
+      dialect: 'redis',
+      redisHost: profile.config.host,
+      redisPort: profile.config.port,
+      redisDatabase: profile.config.database,
+      redisTls: profile.config.tls,
+      username: profile.username ?? '',
+      password: profile.password ?? '',
+      readOnly: profile.readOnly ?? false,
+    });
+    return;
+  }
   if (profile.dialect === 'sqlite') {
     Object.assign(form, {
       id: profile.id,
@@ -113,13 +154,13 @@ function setDraft(profile: ConnectionProfile): void {
 watch(
   () => form.dialect,
   (dialect, previous) => {
-    if (form.name === 'New SQLite' || form.name === 'New MongoDB') {
-      form.name = dialect === 'mongodb' ? 'New MongoDB' : 'New SQLite';
+    if (form.name === 'New SQLite' || form.name === 'New MongoDB' || form.name === 'New Redis') {
+      form.name = dialect === 'mongodb' ? 'New MongoDB' : dialect === 'redis' ? 'New Redis' : 'New SQLite';
     }
     if (dialect === 'mongodb' && previous !== 'mongodb') {
       form.mongoUri = form.mongoUri || 'mongodb://127.0.0.1:27017';
       form.mongoDatabase = form.mongoDatabase || 'test';
-    } else if (dialect === 'sqlite' && previous === 'mongodb') {
+    } else if (dialect === 'sqlite' && previous !== 'sqlite') {
       form.password = '';
     }
   },
@@ -203,7 +244,11 @@ async function handleTest() {
 }
 
 async function handleSave() {
-  const requiredValue = form.dialect === 'sqlite' ? form.databasePath : form.mongoDatabase;
+  const requiredValue = form.dialect === 'sqlite'
+    ? form.databasePath
+    : form.dialect === 'mongodb'
+      ? form.mongoDatabase
+      : form.redisHost;
   if (!form.name.trim() || !requiredValue.trim()) {
     ElMessage.warning(t('请填写连接名称与数据库路径'));
     return;
@@ -273,7 +318,27 @@ async function handleSave() {
           />
         </el-form-item>
       </template>
-      <el-form-item v-else :label="t('数据库文件')" class="database-path-item">
+      <template v-else-if="isRedis">
+        <el-form-item :label="t('Redis 主机')">
+          <el-input v-model="form.redisHost" :disabled="saving || validatingSave || testing" placeholder="127.0.0.1" />
+        </el-form-item>
+        <el-form-item :label="t('端口')">
+          <el-input-number v-model="form.redisPort" :min="1" :max="65535" :disabled="saving || validatingSave || testing" style="width: 100%" />
+        </el-form-item>
+        <el-form-item :label="t('数据库编号')">
+          <el-input-number v-model="form.redisDatabase" :min="0" :max="15" :disabled="saving || validatingSave || testing" style="width: 100%" />
+        </el-form-item>
+        <el-form-item :label="t('TLS')">
+          <el-switch v-model="form.redisTls" :disabled="saving || validatingSave || testing" />
+        </el-form-item>
+        <el-form-item :label="t('用户名')">
+          <el-input v-model="form.username" :disabled="saving || validatingSave || testing" autocomplete="off" />
+        </el-form-item>
+        <el-form-item :label="t('密码')">
+          <el-input v-model="form.password" type="password" show-password :disabled="saving || validatingSave || testing" autocomplete="new-password" />
+        </el-form-item>
+      </template>
+      <el-form-item v-else-if="form.dialect === 'sqlite'" :label="t('数据库文件')" class="database-path-item">
         <div class="database-file-picker">
           <el-input
             v-model="form.databasePath"

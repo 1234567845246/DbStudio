@@ -1,0 +1,115 @@
+.redis-inspector {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  padding: 14px;
+}
+
+.redis-inspector-header,
+.redis-inspector-key,
+.redis-inspector-actions,
+.redis-ttl-inline,
+.redis-inspector-editor-heading,
+.redis-inspector-row,
+.redis-inspector-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.redis-inspector-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 11px;
+}
+
+.redis-inspector-heading {
+  display: flex;
+  min-width: 180px;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.redis-inspector-key {
+  min-width: 0;
+}
+
+.redis-inspector-key strong {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.redis-inspector-key .el-input {
+  max-width: 300px;
+}
+
+.redis-inspector-meta {
+  color: var(--el-text-color-secondary);
+  font-size: 11px;
+}
+
+.redis-inspector-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.redis-ttl-inline {
+  flex-wrap: wrap;
+}
+
+.redis-ttl-inline label,
+.redis-value-editor > label,
+.redis-inspector-editor-heading label {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.redis-ttl-inline .el-input-number {
+  width: 124px;
+}
+
+.redis-value-editor {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.redis-inspector-editor-heading {
+  justify-content: space-between;
+}
+
+.redis-inspector-row {
+  align-items: flex-start;
+}
+
+.redis-inspector-row > .el-input,
+.redis-inspector-row > .el-input-number {
+  min-width: 0;
+  flex: 1;
+}
+
+.redis-inspector-footer {
+  justify-content: flex-end;
+  margin-top: auto;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 11px;
+}
+
+.redis-inspector-raw-note {
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--el-text-color-secondary);
+  background: var(--el-fill-color-light);
+}
